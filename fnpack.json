@@ -212,7 +212,7 @@
   "fpk-qibox-qq-named": {
     "display_name": "栖盒 QQ版",
     "platform": "all",
-    "version": "0.11.10-83",
+    "version": "0.11.10-84",
     "desc": "独立应用名 qibox-qq，与原版栖盒 qibox 完全隔离，可同时安装。在原版基础上增加 QQ（Linux 版）支持：精选应用里出现 QQ 卡片，可下载安装官方 QQ 3.2.35 并在浏览器里远程使用，聊天数据留在本机。",
     "labels": "工具,微信,QQ,远程,桌面",
     "distributor": "yayaol",
@@ -234,7 +234,8 @@
       "0.11.10-80": "KasmVNC 纯 TCP RFB 路线：Xkasmvnc 三合一启动 + relocation，使用 -DisableBasicAuth 1 / -SecurityTypes None / -noWebsocket 1 / -publicIP 127.0.0.1 / -udpPort 0；index.mjs 保持原样，网关不重复加 /app 前缀。",
       "0.11.10-81": "修复 KasmVNC 下浏览器桌面不断断连重连：标准 noVNC PointerEvent 是 6 字节，KasmVNC readPointerEvent() 读 11 字节，桥接层每条多吞 5 字节导致 RFB 流错位并报 unknown message type。在 RfbInputGate 里按 6/7 字节切分后翻译成 Kasm 11 字节再转发；线上 982 条鼠标事件 20 秒零断连。",
       "0.11.10-82": "v0.11.10-82 给 QQ 实例补齐启动设置：手动启动 / 持续在线 / 闲时运行，闲时支持时间段与 CPU、网络、内存退让阈值。\n此前 QQ 没有 startup-settings 能力，实例菜单不显示「启动设置」，后端 manualSchedule 也拒绝非 manual 计划；本次按 capability 挂载调度器，并把微信专属文案与进程降级名泛化。\nQQ 的持续在线/闲时运行只是实例调度开关，不读取、不发送 QQ 消息；定时重启后不保证自动登录。",
-      "0.11.10-83": "QQ 关闭行为补齐：desktop.mjs 窗口函数参数化（wmClass/title），window-close.mjs Openbox 拦截器支持 QQ，runtime.mjs closeControl/showWindow/publicState 对 QQ 开放，index.mjs window-close API 去微信门控，前端菜单与弹窗文案按 appId 分流"
+      "0.11.10-83": "QQ 关闭行为补齐：desktop.mjs 窗口函数参数化（wmClass/title），window-close.mjs Openbox 拦截器支持 QQ，runtime.mjs closeControl/showWindow/publicState 对 QQ 开放，index.mjs window-close API 去微信门控，前端菜单与弹窗文案按 appId 分流",
+      "0.11.10-84": "QQ 手动更新补齐：WechatUpdate 类参数化为 AppUpdate（接受 appId/appLabel），index.mjs 创建 qqUpdater 实例并新增 /api/qq-update + /api/qq-update/upload 路由，前端「手动更新」按钮对 QQ 开放且 API 端点按 appId 动态选择"
     }
   }
 }
