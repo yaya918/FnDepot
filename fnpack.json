@@ -211,15 +211,15 @@
   "fpk-qibox-qq-named": {
     "display_name": "栖盒 QQ版",
     "platform": "all",
-    "version": "0.11.10-79",
+    "version": "0.11.10-82",
     "desc": "独立应用名 qibox-qq，与原版栖盒 qibox 完全隔离，可同时安装。在原版基础上增加 QQ（Linux 版）支持：精选应用里出现 QQ 卡片，可下载安装官方 QQ 3.2.35 并在浏览器里远程使用，聊天数据留在本机。",
     "labels": "工具,微信,QQ,远程,桌面",
     "distributor": "yayaol",
     "distributor_url": "https://github.com/yaya918/FnDepot",
     "bug_report_url": "https://github.com/yaya918",
     "install_type": "存储空间",
-    "size": "458.4",
-    "changelog": "回退 KasmVNC 迁移到 x11vnc：KasmVNC 1.5.2 的 ComparingUpdateTracker 初始化即全屏且 X damage 事件不触发 compare()，导致 writeDataUpdate 永远提前返回，无论 WebSocket 还是 raw RFB 均 0 帧。回退到已验证的 x11vnc + Xvfb 方案，画面正常。",
+    "size": "462.74",
+    "changelog": "v0.11.10-82 给 QQ 实例补齐启动设置：手动启动 / 持续在线 / 闲时运行，闲时支持时间段与 CPU、网络、内存退让阈值。\n此前 QQ 没有 startup-settings 能力，实例菜单不显示「启动设置」，后端 manualSchedule 也拒绝非 manual 计划；本次按 capability 挂载调度器，并把微信专属文案与进程降级名泛化。\nQQ 的持续在线/闲时运行只是实例调度开关，不读取、不发送 QQ 消息；定时重启后不保证自动登录。",
     "history": {
       "0.11.10-70": "首次发布 QQ 版：新增 QQ 应用卡片、QQ 包库与下载安装流程",
       "0.11.10-71": "修复后台标签页下精选应用面板空白（前端可见性门槛）；修正 QQ arm64 校验值",
@@ -229,7 +229,10 @@
       "0.11.10-75": "修复手机端添加 QQ 后桌面看不到实例：移除移动端列表里写死只显示 wechat 的过滤条件",
       "0.11.10-77": "新增桌面分辨率切换（1280x800 / 1920x1080 / 2560x1440），切换后实例自动重启并以新分辨率重建桌面；修复前端注入导致的 app.js 语法错误与分辨率标题乱码",
       "0.11.10-78": "新增界面缩放档位（100%/150%/200%），与分辨率彻底解耦：2560x1440 + 200% 缩放 = 字体物理尺寸相当于 1280x800，但像素密度是 1280x800 的 4 倍，字大且锐利；修复桌面重连期间修改分辨率/缩放静默失效的问题",
-      "0.11.10-79": "回退 KasmVNC 迁移到 x11vnc：KasmVNC 1.5.2 ComparingUpdateTracker 死锁导致 0 帧，回退到已验证的 x11vnc 方案"
+      "0.11.10-79": "回退 KasmVNC 迁移到 x11vnc：KasmVNC 1.5.2 ComparingUpdateTracker 死锁导致 0 帧，回退到已验证的 x11vnc 方案",
+      "0.11.10-80": "KasmVNC 纯 TCP RFB 路线：Xkasmvnc 三合一启动 + relocation，使用 -DisableBasicAuth 1 / -SecurityTypes None / -noWebsocket 1 / -publicIP 127.0.0.1 / -udpPort 0；index.mjs 保持原样，网关不重复加 /app 前缀。",
+      "0.11.10-81": "修复 KasmVNC 下浏览器桌面不断断连重连：标准 noVNC PointerEvent 是 6 字节，KasmVNC readPointerEvent() 读 11 字节，桥接层每条多吞 5 字节导致 RFB 流错位并报 unknown message type。在 RfbInputGate 里按 6/7 字节切分后翻译成 Kasm 11 字节再转发；线上 982 条鼠标事件 20 秒零断连。",
+      "0.11.10-82": "v0.11.10-82 给 QQ 实例补齐启动设置：手动启动 / 持续在线 / 闲时运行，闲时支持时间段与 CPU、网络、内存退让阈值。\n此前 QQ 没有 startup-settings 能力，实例菜单不显示「启动设置」，后端 manualSchedule 也拒绝非 manual 计划；本次按 capability 挂载调度器，并把微信专属文案与进程降级名泛化。\nQQ 的持续在线/闲时运行只是实例调度开关，不读取、不发送 QQ 消息；定时重启后不保证自动登录。"
     }
   }
 }
