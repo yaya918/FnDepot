@@ -169,7 +169,7 @@
   "fpk-qibox-qq": {
     "display_name": "栖盒 QQ版",
     "platform": "all",
-    "version": "0.11.10-80",
+    "version": "0.11.10-81",
     "desc": "在原版栖盒基础上增加 QQ（Linux 版）支持：精选应用里出现 QQ 卡片，可下载安装官方 QQ 3.2.35 并在浏览器里远程使用，聊天数据留在本机。微信与 QQ 各自独立，可同时运行多个实例。",
     "labels": "工具,微信,QQ,远程,桌面",
     "distributor": "yayaol",
@@ -177,7 +177,7 @@
     "bug_report_url": "https://github.com/yaya918",
     "install_type": "存储空间",
     "size": "462.7",
-    "changelog": "KasmVNC 迁移重做：改用 Xkasmvnc（Xvnc + VNC server 三合一）走纯 TCP RFB 路线，index.mjs 零改动；修复 0 帧（纯 TCP 需 -DisableBasicAuth + SecurityTypes None），画面更流畅",
+    "changelog": "v0.11.10-81 修复 KasmVNC 迁移后桌面一直断开重连。\n根因：前端 noVNC 发的 PointerEvent 是标准 RFB 6 字节（type + u8 mask + u16 x + u16 y），但 KasmVNC 服务端的 readPointerEvent 读 Kasm 扩展 11 字节（u16 mask + u16 x + u16 y + s16 scrollX + s16 scrollY）。每条鼠标事件服务端多吞 5 字节导致 RFB 流错位，下一个 message type 变成鼠标 y 坐标低字节，服务端抛 unknown message type 40/71/199/143 并断连，前端随即重连，形成循环。\n修复：在 RfbInputGate 里做协议翻译，把 6 字节标准 pointer 转换成 11 字节 Kasm 格式后再转发上游；同时修正 type 5 分片时按 2 字节误判帧完整性的边界 bug。前端 bundle、index.mjs、KasmVNC 二进制零改动。\n实证：决定性双槽位探针确认服务端消费 11 字节；标准 6 字节探针复现出线上完全一致的 unknown message type 40；12/12 gate 回放单测 + 4 场景对抗性验证（含 1000 条连续鼠标 + 随机分片）全过；线上 E2E 982 条鼠标事件持续 20 秒零断连，服务端日志 unknown message type 计数 = 0。",
     "history": {
       "0.11.10-70": "首次发布 QQ 版：新增 QQ 应用卡片、QQ 包库与下载安装流程",
       "0.11.10-71": "修复后台标签页下精选应用面板空白（前端可见性门槛）；修正 QQ arm64 校验值",
@@ -189,7 +189,8 @@
       "0.11.10-77": "保留版本",
       "0.11.10-78": "保留版本",
       "0.11.10-79": "回退 KasmVNC 迁移到 x11vnc（0 帧问题未解）",
-      "0.11.10-80": "KasmVNC 迁移重做：改用 Xkasmvnc（Xvnc + VNC server 三合一）走纯 TCP RFB 路线，index.mjs 零改动；修复 0 帧（纯 TCP 需 -DisableBasicAuth + SecurityTypes None），画面更流畅"
+      "0.11.10-80": "KasmVNC 迁移重做：改用 Xkasmvnc（Xvnc + VNC server 三合一）走纯 TCP RFB 路线，index.mjs 零改动；修复 0 帧（纯 TCP 需 -DisableBasicAuth + SecurityTypes None），画面更流畅",
+      "0.11.10-81": "v0.11.10-81 修复 KasmVNC 迁移后桌面一直断开重连。\n根因：前端 noVNC 发的 PointerEvent 是标准 RFB 6 字节（type + u8 mask + u16 x + u16 y），但 KasmVNC 服务端的 readPointerEvent 读 Kasm 扩展 11 字节（u16 mask + u16 x + u16 y + s16 scrollX + s16 scrollY）。每条鼠标事件服务端多吞 5 字节导致 RFB 流错位，下一个 message type 变成鼠标 y 坐标低字节，服务端抛 unknown message type 40/71/199/143 并断连，前端随即重连，形成循环。\n修复：在 RfbInputGate 里做协议翻译，把 6 字节标准 pointer 转换成 11 字节 Kasm 格式后再转发上游；同时修正 type 5 分片时按 2 字节误判帧完整性的边界 bug。前端 bundle、index.mjs、KasmVNC 二进制零改动。\n实证：决定性双槽位探针确认服务端消费 11 字节；标准 6 字节探针复现出线上完全一致的 unknown message type 40；12/12 gate 回放单测 + 4 场景对抗性验证（含 1000 条连续鼠标 + 随机分片）全过；线上 E2E 982 条鼠标事件持续 20 秒零断连，服务端日志 unknown message type 计数 = 0。"
     }
   },
   "fpk-openscreensharing": {
