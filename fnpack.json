@@ -212,7 +212,7 @@
   "fpk-qibox-qq-named": {
     "display_name": "栖盒 QQ版",
     "platform": "all",
-    "version": "0.11.10-87",
+    "version": "0.11.10-88",
     "desc": "独立应用名 qibox-qq，与原版栖盒 qibox 完全隔离，可同时安装。在原版基础上增加 QQ（Linux 版）支持：精选应用里出现 QQ 卡片，可下载安装官方 QQ 3.2.35 并在浏览器里远程使用，聊天数据留在本机。",
     "labels": "工具,微信,QQ,远程,桌面",
     "distributor": "yayaol",
@@ -238,7 +238,8 @@
       "0.11.10-84": "QQ 手动更新补齐：WechatUpdate 类参数化为 AppUpdate（接受 appId/appLabel），index.mjs 创建 qqUpdater 实例并新增 /api/qq-update + /api/qq-update/upload 路由，前端「手动更新」按钮对 QQ 开放且 API 端点按 appId 动态选择",
       "0.11.10-85": "修复 QQ 启动失败：desktopWindowConfig 在 QQ 路径下 defaults 为 null 导致 null.includes() 崩溃；QQ 也读取 Openbox rc.xml 默认配置；desktopWindowConfig 加 null 防护",
       "0.11.10-86": "分辨率/缩放真正生效：Runtime 构造函数接受 resolution+scale 参数，X server geometry 用 this.resolution 替代硬编码 1280x800，新增 GDK_SCALE/QT_SCALE_FACTOR/XCURSOR_SIZE 环境变量，新增 setResolution/setScale 方法，index.html 新增 3840x2160 4K 选项",
-      "0.11.10-87": "QQ 文件传输补齐：runtime.mjs fileChooser 对 QQ 启动（isWechat||isQq），前端文件传输 UI 对 QQ 初始化（m||u?.id===\"qq\"），index.html 文件传输文案改为通用"
+      "0.11.10-87": "QQ 文件传输补齐：runtime.mjs fileChooser 对 QQ 启动（isWechat||isQq），前端文件传输 UI 对 QQ 初始化（m||u?.id===\"qq\"），index.html 文件传输文案改为通用",
+      "0.11.10-88": "缩放修复 + NAS保存修复：runtime.mjs qqLaunchArguments(this.scale) 使QQ缩放生效；file-export.mjs source() 增加 dataRoot 回退检查，file-transfers/exports 路径不再被拒绝"
     }
   }
 }
