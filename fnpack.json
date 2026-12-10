@@ -212,7 +212,7 @@
   "fpk-qibox-qq-named": {
     "display_name": "栖盒 QQ版",
     "platform": "all",
-    "version": "0.11.10-92",
+    "version": "0.11.10-93",
     "desc": "独立应用名 qibox-qq，与原版栖盒 qibox 完全隔离，可同时安装。在原版基础上增加 QQ（Linux 版）支持：精选应用里出现 QQ 卡片，可下载安装官方 QQ 3.2.35 并在浏览器里远程使用，聊天数据留在本机。",
     "labels": "工具,微信,QQ,远程,桌面",
     "distributor": "yayaol",
@@ -243,7 +243,8 @@
       "0.11.10-89": "修复 index.html 缓存版本号过期：app.js?v= 哈希仍指向旧版 ac5309fa，导致重装后浏览器加载旧版前端（无 QQ 修复），安装微信/QQ 网络下载与本地导入均失败",
       "0.11.10-90": "修复微信下载源配置过期：CDN deb 已更新（x64 231889724 / arm64 211831284），旧 size/sha256 导致 Range 校验失败",
       "0.11.10-91": "修复 QQ 卡片无法卸载/重装：卸载按钮不再限微信，已安装时新增「导入安装包」入口，卸载与导入弹窗文案按当前应用名动态显示",
-      "0.11.10-92": "修复桌面频繁断链：禁用 KasmVNC continuous-updates 模式（SetEncodings 剥掉 -313 + 拦截 type=150），首帧从 60s 降到 0.05s"
+      "0.11.10-92": "修复桌面频繁断链：禁用 KasmVNC continuous-updates 模式（SetEncodings 剥掉 -313 + 拦截 type=150），首帧从 60s 降到 0.05s",
+      "0.11.10-93": "修复桌面断链 v2：SetEncodings 只剥离 -313（保留 VMware 0x574D5664/65，缺失会导致 KasmVNC 完全不推帧）+ 拦截 type=150"
     }
   }
 }
